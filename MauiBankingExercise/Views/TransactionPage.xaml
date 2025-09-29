@@ -27,7 +27,7 @@
                    FontSize="14"
                    TextColor="#34495E" />
 
-                <Label Text="{Binding AccountBalance, StringFormat='Balance: {0:C}'}"
+                <Label Text="{Binding AccountBalance, StringFormat='Balance: R{0:F2}'}"
                    FontSize="16"
                    FontAttributes="Bold"
                    TextColor="#27AE60" />
@@ -39,6 +39,11 @@
         </Border>
 
         <!-- Transactions List -->
+        <Label Text="Recent Transactions" 
+               FontSize="18" 
+               FontAttributes="Bold" 
+               TextColor="#2C3E50" />
+
         <CollectionView ItemsSource="{Binding Transactions}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Transaction">
@@ -50,26 +55,45 @@
                         Padding="10">
 
                         <VerticalStackLayout Spacing="4">
-                            <Label Text="{Binding TransactionType}"
+                            <Label Text="{Binding TransactionType.Name}"
                                FontSize="16"
                                FontAttributes="Bold"
                                TextColor="#2C3E50" />
 
-                            <Label Text="{Binding TransactionDate, StringFormat='Date: {0:dd MMM yyyy}'}"
+                            <Label Text="{Binding Amount, StringFormat='Amount: R{0:F2}'}"
+                               FontSize="14"
+                               TextColor="#E74C3C" />
+
+                            <Label Text="{Binding TransactionDate, StringFormat='Date: {0:dd MMM yyyy HH:mm}'}"
                                FontSize="14"
                                TextColor="#7F8C8D" />
 
-                            <Label Text="{Binding TransactionId, StringFormat='ID: {0}'}"
+                            <Label Text="{Binding Description}"
                                FontSize="12"
-                               TextColor="#95A5A6" />
+                               TextColor="#95A5A6"
+                               IsVisible="{Binding Description, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="No transactions found" 
+                       FontSize="16" 
+                       TextColor="#7F8C8D" 
+                       HorizontalOptions="Center" 
+                       Margin="20" />
+            </CollectionView.EmptyView>
         </CollectionView>
 
+        <!-- Navigation Button using MVVM Command -->
+        <Button Text="Make a Transaction"
+                Command="{Binding NavigateToTransferCommand}"
+                BackgroundColor="#3498DB"
+                TextColor="White"
+                CornerRadius="8"
+                Padding="15"
+                Margin="10,20,10,10" />
+
     </VerticalStackLayout>
-
-
 
 </ContentPage>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiBankingExercise.Views.TransferPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiBankingExercise.ViewModels"
+             xmlns:models="clr-namespace:MauiBankingExercise.Models"
+             Title="Account Transactions"
+             x:DataType="vm:TransferPageViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Account Info -->
+            <Border BackgroundColor="LightBlue" 
+                    Padding="15"
+                    StrokeThickness="1"
+                    Stroke="DarkBlue"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="{Binding AccountNumber, StringFormat='Account: {0}'}" 
+                           FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding AccountBalance, StringFormat='Balance: R{0:F2}'}" 
+                           FontSize="16" TextColor="Green" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Transaction Form -->
+            <Border BackgroundColor="LightGray" 
+                    Padding="15"
+                    StrokeThickness="1"
+                    Stroke="Gray"
+                    StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="New Transaction" FontSize="18" FontAttributes="Bold" />
+
+                    <Entry Placeholder="Enter amount" 
+                           Keyboard="Numeric"
+                           Text="{Binding TransactionAmount}" />
+
+                    <Entry Placeholder="Description (optional)"
+                           Text="{Binding Description}" />
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Button Text="Deposit" 
+                                Command="{Binding DepositCommand}"
+                                BackgroundColor="Green" 
+                                TextColor="White" 
+                                WidthRequest="100" />
+
+                        <Button Text="Withdraw" 
+                                Command="{Binding WithdrawCommand}"
+                                BackgroundColor="Red" 
+                                TextColor="White" 
+                                WidthRequest="100" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Transaction History -->
+            <Label Text="Transaction History" FontSize="18" FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding Transactions}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Transaction">
+                        <Border Padding="15" 
+                                BackgroundColor="White"
+                                StrokeThickness="0.5"
+                                Stroke="LightGray"
+                                StrokeShape="RoundRectangle 5"
+                                Margin="0,0,0,10">
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+
+                                <Label Grid.Row="0" Grid.Column="0" 
+                                       Text="{Binding TransactionType.Name}" 
+                                       FontAttributes="Bold" />
+
+                                <Label Grid.Row="0" Grid.Column="1" 
+                                       Text="{Binding Amount, StringFormat='R{0:F2}'}" 
+                                       FontAttributes="Bold" />
+
+                                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding Description}" 
+                                       FontSize="12" 
+                                       TextColor="Gray" />
+
+                                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding TransactionDate, StringFormat='{0:dd MMM yyyy HH:mm}'}" 
+                                       FontSize="10" 
+                                       TextColor="Gray" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="No transactions yet" 
+                           FontSize="16" 
+                           TextColor="#7F8C8D" 
+                           HorizontalOptions="Center" 
+                           Margin="20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
